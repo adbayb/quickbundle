@@ -318,16 +318,9 @@ const createTypesConfig = (
 	entryPoints: Required<Pick<BuildableExport, "source" | "types">>,
 	options: Options,
 ): ConfigItem => {
-	const { dir, entryFileNames } = getFileOutput(entryPoints.types);
-
 	return {
 		input: entryPoints.source,
-		output: {
-			dir,
-			entryFileNames({ name }) {
-				return name.endsWith(".d") ? entryFileNames : "";
-			},
-		},
+		output: getFileOutput(entryPoints.types),
 		plugins: [
 			...getPlugins(options),
 			dts({
