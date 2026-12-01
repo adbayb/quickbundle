@@ -248,7 +248,9 @@ const getPlugins = (options: Options) => {
  *   without `exports` are resolved from their ESM `module` field first, then from their `main` one
  *   (CommonJS modules are wrapped and can't be tree-shaken).
  * - Standalone targets (mostly binaries) run on Node.js: the `"node"` platform resolves their bundled
- *   dependencies to their Node.js entry points.
+ *   dependencies to their Node.js entry points. Its default main fields (`main` first) are kept:
+ *   dependencies without `exports` resolve to the entry tested on Node.js, since a `module` one may
+ *   target bundlers for the browser.
  *
  * @param options - The bundler options.
  * @param options.standalone - Whether the target is standalone (e.g. a binary).
