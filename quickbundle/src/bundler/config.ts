@@ -234,23 +234,16 @@ const getPlugins = (options: Options) => {
 };
 
 /**
- * Get the platform-dependent resolution options.
+ * Get the resolution options of a target.
  *
- * Under the default `"browser"` platform, rolldown replaces `process.env.NODE_ENV` with
- * `"development"`, whatever the build environment: development-only code (e.g. `if
- * (process.env.NODE_ENV !== "production") { ... }`) would then ship in every consumer production
- * bundle, without any way to remove it.
+ * The default `"browser"` platform is avoided: it replaces `process.env.NODE_ENV` with
+ * `"development"`, shipping development-only code in consumer production bundles.
  *
- * - Libraries target the `"neutral"` platform: Node-only globals (such as `process.env.NODE_ENV`) are
- *   left untouched so that the consumer bundler replaces them and removes dead code, and `exports`
- *   resolve to their `default` condition instead of a `browser` or `node` one, leaving the target
- *   environment to the consumer. The `"neutral"` platform has no main fields: bundled dependencies
- *   without `exports` are resolved from their ESM `module` field first, then from their `main` one
- *   (CommonJS modules are wrapped and can't be tree-shaken).
- * - Standalone targets (mostly binaries) run on Node.js: the `"node"` platform resolves their bundled
- *   dependencies to their Node.js entry points. Its default main fields (`main` first) are kept:
- *   dependencies without `exports` resolve to the entry tested on Node.js, since a `module` one may
- *   target bundlers for the browser.
+ * - Libraries: `"neutral"` leaves `process.env.NODE_ENV` to the consumer bundler and resolves
+ *   `exports` to `default`. It has no main fields, so `module` (tree-shakable) is preferred over
+ *   `main`.
+ * - Standalone targets (binaries): `"node"`, with its default main fields (`main` first, the entry
+ *   tested on Node.js).
  *
  * @param options - The bundler options.
  * @param options.standalone - Whether the target is standalone (e.g. a binary).
