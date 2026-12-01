@@ -303,11 +303,14 @@ const createMainConfig = (
 		},
 	].filter(Boolean) as NonNullable<ConfigItem["output"]>;
 
+	const { platform, resolve } = getResolutionConfig(options);
+
 	return {
 		input: entryPoints.source,
 		output,
+		platform,
 		plugins: getPlugins(options),
-		...getResolutionConfig(options),
+		resolve,
 	};
 };
 
