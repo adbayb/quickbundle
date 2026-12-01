@@ -233,6 +233,40 @@ const getPlugins = (options: Options) => {
 	return output;
 };
 
+/**
+ * Get the platform-dependent resolution options.
+ *
+ * Under the default `"browser"` platform, rolldown replaces `process.env.NODE_ENV` with
+ * `"development"`, whatever the build environment: development-only code (e.g. `if
+ * (process.env.NODE_ENV !== "production") { ... }`) would then ship in every consumer production
+ * bundle, without any way to remove it.
+ *
+ * - Libraries target the `"neutral"` platform: Node-only globals (such as `process.env.NODE_ENV`) are
+ *   left untouched so that the consumer bundler replaces them and removes dead code, and `exports`
+ *   resolve to their `default` condition instead of a `browser` or `node` one, leaving the target
+ *   environment to the consumer. The `"neutral"` platform has no main fields: bundled dependencies
+ *   without `exports` are resolved from their ESM `module` field first, then from their `main` one
+ *   (CommonJS modules are wrapped and can't be tree-shaken).
+ * - Standalone targets (mostly binaries) run on Node.js: the `"node"` platform resolves their bundled
+ *   dependencies to their Node.js entry points.
+ *
+ * @param options - The bundler options.
+ * @param options.standalone - Whether the target is standalone (e.g. a binary).
+ * @returns The resolution options.
+ */
+const getResolutionConfig = ({ standalone }: Options): Pick<ConfigItem, "platform" | "resolve"> => {
+	if (standalone) {
+		return { platform: "node" };
+	}
+
+	return {
+		platform: "neutral",
+		resolve: {
+			mainFields: ["module", "main"],
+		},
+	};
+};
+
 const createMainConfig = (
 	entryPoints: Partial<Pick<BuildableExport, "default" | "import" | "require">> &
 		Required<Pick<BuildableExport, "source">>,
@@ -271,6 +305,7 @@ const createMainConfig = (
 		input: entryPoints.source,
 		output,
 		plugins: getPlugins(options),
+		...getResolutionConfig(options),
 	};
 };
 
