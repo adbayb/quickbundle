@@ -233,6 +233,42 @@ const getPlugins = (options: Options) => {
 	return output;
 };
 
+/**
+ * Get the resolution options of a target.
+ *
+ * The default `"browser"` platform is avoided: it replaces `process.env.NODE_ENV` with
+ * `"development"`, shipping development-only code in consumer production bundles.
+ *
+ * - Libraries: `"neutral"` leaves `process.env.NODE_ENV` to the consumer bundler and resolves
+ *   `exports` to `default`. It has no main fields, so `module` (tree-shakable) is preferred over
+ *   `main`.
+ * - Standalone targets (binaries): `"node"`, with its default main fields (`main` first, the entry
+ *   tested on Node.js).
+ *
+ * @param options - The bundler options.
+ * @param options.standalone - Whether the target is standalone (e.g. a binary).
+ * @returns The resolution options.
+ */
+const getResolutionConfig = ({
+	standalone,
+}: Options): Required<Pick<ConfigItem, "platform" | "resolve">> => {
+	if (standalone) {
+		return {
+			platform: "node",
+			// Platform defaults (`main` first): https://rolldown.rs/reference/InputOptions.resolve#mainfields
+			resolve: {},
+		};
+	}
+
+	return {
+		platform: "neutral",
+		resolve: {
+			// None by default on `"neutral"`: ESM `module` first, since CommonJS `main` can't be tree-shaken (https://rolldown.rs/reference/InputOptions.resolve#mainfields).
+			mainFields: ["module", "main"],
+		},
+	};
+};
+
 const createMainConfig = (
 	entryPoints: Partial<Pick<BuildableExport, "default" | "import" | "require">> &
 		Required<Pick<BuildableExport, "source">>,
@@ -267,10 +303,14 @@ const createMainConfig = (
 		},
 	].filter(Boolean) as NonNullable<ConfigItem["output"]>;
 
+	const { platform, resolve } = getResolutionConfig(options);
+
 	return {
 		input: entryPoints.source,
 		output,
+		platform,
 		plugins: getPlugins(options),
+		resolve,
 	};
 };
 
