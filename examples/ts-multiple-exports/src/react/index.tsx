@@ -1,7 +1,7 @@
 import { createRoot } from "react-dom/client";
-import { App } from "./App";
+import { App } from "./app";
 
-export { App } from "./App";
+export { App } from "./app";
 
 const container = document.querySelector("#root");
 

@@ -331,7 +331,7 @@ const createTypesConfig = (
 		plugins: [
 			...getPlugins(options),
 			dts({
-				emitDtsOnly: true,
+				dtsOnly: true,
 				/**
 				 * Forward `rolldown-plugin-dts` logs to the console, except the TypeScript 7
 				 * experimental warning and the `Emit types with ...` message. The former is noise
