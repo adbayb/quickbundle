@@ -253,7 +253,11 @@ const getResolutionConfig = ({
 	standalone,
 }: Options): Required<Pick<ConfigItem, "platform" | "resolve">> => {
 	if (standalone) {
-		return { platform: "node", resolve: {} };
+		return {
+			platform: "node",
+			// Platform defaults (`main` first): https://rolldown.rs/reference/InputOptions.resolve#mainfields
+			resolve: {},
+		};
 	}
 
 	return {
