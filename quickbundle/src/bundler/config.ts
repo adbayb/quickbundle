@@ -256,9 +256,11 @@ const getPlugins = (options: Options) => {
  * @param options.standalone - Whether the target is standalone (e.g. a binary).
  * @returns The resolution options.
  */
-const getResolutionConfig = ({ standalone }: Options): Pick<ConfigItem, "platform" | "resolve"> => {
+const getResolutionConfig = ({
+	standalone,
+}: Options): Required<Pick<ConfigItem, "platform" | "resolve">> => {
 	if (standalone) {
-		return { platform: "node" };
+		return { platform: "node", resolve: {} };
 	}
 
 	return {
