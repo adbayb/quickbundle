@@ -1,5 +1,17 @@
 # quickbundle
 
+## 3.2.3
+
+### Patch Changes
+
+- [`425f93a`](https://github.com/adbayb/quickbundle/commit/425f93a262e4e0f43d728a6c8794795041a3082f) Thanks [@adbayb](https://github.com/adbayb)! - Update rolldown, rolldown-plugin-dts, and rollup-plugin-node-externals dependencies.
+
+- [#46](https://github.com/adbayb/quickbundle/pull/46) [`0de7950`](https://github.com/adbayb/quickbundle/commit/0de79500a42ca07829b026b3f4dfa724daf481b5) Thanks [@adbayb](https://github.com/adbayb)! - Keep `process.env.NODE_ENV` in library builds.
+
+    Under rolldown default `browser` platform, `process.env.NODE_ENV` was replaced with `"development"` at build time, so development-only code (warnings, checks) shipped in every consumer production bundle. Libraries now target the `neutral` platform: `process.env.NODE_ENV` is left to the consumer bundler, which replaces it and removes the dead code, and `exports` resolve to their `default` condition. Dependencies without `exports` are resolved from their `module` field, then their `main` one. Standalone targets (`compile`) target the `node` platform.
+
+- [`7140915`](https://github.com/adbayb/quickbundle/commit/714091509d7433fc8c2b7a87c9dabd6e00bd5bbc) Thanks [@adbayb](https://github.com/adbayb)! - Simplify the types build output configuration. `rolldown-plugin-dts` now names declaration entries and drops JavaScript chunks by itself in `dtsOnly` mode, so the custom `entryFileNames` callback is removed. The emitted files are unchanged.
+
 ## 3.2.2
 
 ### Patch Changes
