@@ -263,6 +263,7 @@ const getResolutionConfig = ({
 	return {
 		platform: "neutral",
 		resolve: {
+			// None by default on `"neutral"`: ESM `module` first, since CommonJS `main` can't be tree-shaken (https://rolldown.rs/reference/InputOptions.resolve#mainfields).
 			mainFields: ["module", "main"],
 		},
 	};
