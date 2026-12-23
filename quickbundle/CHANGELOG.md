@@ -1,5 +1,11 @@
 # quickbundle
 
+## 3.2.4
+
+### Patch Changes
+
+- [`77a7229`](https://github.com/adbayb/quickbundle/commit/77a7229b08c70442f07803fc6deadf3a3591b79f) Thanks [@adbayb](https://github.com/adbayb)! - Update rollup and rolldown dependencies.
+
 ## 3.2.3
 
 ### Patch Changes
